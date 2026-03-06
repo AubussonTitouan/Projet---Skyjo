@@ -1,0 +1,48 @@
+@startuml
+!define RECTANGLE class
+!define DIAMOND class
+
+class Partie {
+    - nom: String
+    - nombreJoueurs: Int
+    + jouer()
+    + afficherScore(): Liste
+    + finDuJeu()
+}
+
+class Joueur {
+    - nom: String
+    + score: Int
+    + defausser(carte:Carte)
+    + retournerCarte(carte:Carte)
+    + placerCarte(carte:Carte)
+    + echangerCarte(carte:Carte)
+}
+
+class Carte {
+    + valeur { read only }
+}
+
+class Paquet {
+    + premiereCarteDefausse: Carte
+    + creer()
+    + melanger()
+    + distribuer()
+    + piocherPioche(): Carte
+    + piocherDefausse(): Carte
+}
+
+Partie "*" <--> "2-8" Joueur : FaitPartie
+
+Joueur "2.8" --> "1" Paquet : Interagit
+
+Partie "1" --> "1" Paquet : Renferme
+
+Joueur "1" --> "0-12" Carte : PossèdeCarte
+
+Paquet "1" --> "1" Carte : EstConstitué
+Paquet "1" --> "1.150" Carte : Contient
+
+note "Pour information ce diagramme n'est pas complet. \nLa version complète se trouve sur le [[file:./modelesUML.pdf pdf]]" as N1
+
+@enduml
